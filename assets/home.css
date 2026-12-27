@@ -10,7 +10,9 @@ body.home { background: #f5f6fa; }
 }
 .lp-hero .logo { width: min(230px, 62vw); height: auto; display: block; margin: 0 auto 18px; }
 .lp-hero .services-line { margin: 0; font-size: 1.05rem; letter-spacing: .02em; color: #dfe6f3; }
-.lp-hero .person { margin: 10px 0 0; font-size: .92rem; color: #b9c6dd; }
+.lp-hero .person { margin: 10px 0 0; font-size: .92rem; color: #b9c6dd; line-height: 1.45; }
+.lp-hero .person .name { display: block; color: #dfe6f3; font-weight: 600; }
+.lp-hero .person .title { display: block; }
 
 .lp-actions {
   position: relative;   /* stays above the hero it overlaps */
@@ -62,10 +64,26 @@ body.home { background: #f5f6fa; }
 .lp-services h3 { margin: 0; font-size: 1.12rem; color: #1C3A6B; }
 .lp-services p { margin: 0; color: #5b6075; font-size: .97rem; }
 
-.lp-podcasts .shows { margin-top: 0; padding: 0 0 8px; }
+.lp-podcasts .shows { margin-top: 0; padding: 0 0 8px; flex: 1; min-width: 0; }
+
+/* "advertise with us": a tab beside the podcast cards, its text turned 90 degrees counterclockwise */
+.podcast-row { display: flex; gap: 12px; align-items: stretch; }
+.ad-tab {
+  flex: none; width: 44px; margin-bottom: 8px;
+  display: flex; align-items: center; justify-content: center;
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  background: #f0a530; color: #1C3A6B; text-decoration: none;
+  font-weight: 700; font-size: 1.05rem; letter-spacing: .04em; white-space: nowrap;
+  border-radius: 14px; box-shadow: 0 4px 14px rgba(28, 58, 107, .14);
+}
+.ad-tab:hover { background: #f4b450; }
+.ad-tab:focus-visible { outline: 3px solid #1C3A6B; outline-offset: 3px; }
 
 .lp-footer { text-align: center; color: #5b6075; padding: 40px 20px 48px; font-size: .92rem; }
 .lp-footer p { margin: 4px 0; }
+.lp-contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
+.lp-contact a { display: inline-flex; align-items: center; gap: 6px; }
+.lp-contact svg { width: 1.15em; height: 1.15em; flex: none; }
 
 /* language switch: a small flag, top right, naming the other language */
 .lang-switch {
