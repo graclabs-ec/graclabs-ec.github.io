@@ -2,6 +2,7 @@
 body.home { background: #f5f6fa; }
 
 .lp-hero {
+  position: relative;
   background: #1C3A6B;
   color: #fff;
   text-align: center;
@@ -12,6 +13,8 @@ body.home { background: #f5f6fa; }
 .lp-hero .person { margin: 10px 0 0; font-size: .92rem; color: #b9c6dd; }
 
 .lp-actions {
+  position: relative;   /* stays above the hero it overlaps */
+  z-index: 1;
   max-width: 440px;
   margin: -44px auto 0;
   padding: 0 20px;
@@ -63,3 +66,27 @@ body.home { background: #f5f6fa; }
 
 .lp-footer { text-align: center; color: #5b6075; padding: 40px 20px 48px; font-size: .92rem; }
 .lp-footer p { margin: 4px 0; }
+
+/* language switch: a small flag, top right, naming the other language */
+.lang-switch {
+  position: absolute; top: 14px; right: 14px;
+  width: 53px; height: 35px; border-radius: 7px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9), 0 4px 12px rgba(0, 0, 0, .28);
+  transition: transform .15s ease;
+}
+.lang-switch::before { content: ""; position: absolute; inset: -6px; }  /* bigger tap area */
+.lang-switch svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lang-switch span {
+  position: relative;
+  font-weight: 700; font-size: 1.02rem; letter-spacing: .02em; line-height: 1;
+  color: #fff;
+  /* thin dark outline around the letters */
+  text-shadow:
+    -1px -1px 0 #1b1d24, 0 -1px 0 #1b1d24, 1px -1px 0 #1b1d24,
+    -1px  0   0 #1b1d24,                   1px  0   0 #1b1d24,
+    -1px  1px 0 #1b1d24, 0  1px 0 #1b1d24, 1px  1px 0 #1b1d24;
+}
+.lang-switch:hover { transform: translateY(-1px); }
+.lang-switch:focus-visible { outline: 3px solid #f0a530; outline-offset: 3px; }
