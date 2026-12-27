@@ -1,0 +1,65 @@
+/* GRAC Labs home / link page. Phone first. The podcast cards reuse style.css. */
+body.home { background: #f5f6fa; }
+
+.lp-hero {
+  background: #1C3A6B;
+  color: #fff;
+  text-align: center;
+  padding: 44px 24px 72px;
+}
+.lp-hero .logo { width: min(230px, 62vw); height: auto; display: block; margin: 0 auto 18px; }
+.lp-hero .services-line { margin: 0; font-size: 1.05rem; letter-spacing: .02em; color: #dfe6f3; }
+.lp-hero .person { margin: 10px 0 0; font-size: .92rem; color: #b9c6dd; }
+
+.lp-actions {
+  max-width: 440px;
+  margin: -44px auto 0;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lp-btn {
+  min-height: 58px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 20px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(28, 58, 107, .16);
+}
+.lp-btn svg { width: 22px; height: 22px; flex: none; }
+.lp-btn.whatsapp { background: #1f8f4e; color: #fff; }
+.lp-btn.mail { background: #fff; color: #1C3A6B; box-shadow: inset 0 0 0 2px #1C3A6B, 0 8px 22px rgba(28, 58, 107, .10); }
+.lp-btn:focus-visible { outline: 3px solid #f0a530; outline-offset: 3px; }
+
+.lp-section { max-width: 980px; margin: 0 auto; padding: 44px 20px 0; }
+.lp-section > h2 { margin: 0 0 6px; font-size: 1.5rem; color: #1b1d29; text-align: center; }
+.lp-section > .lead { margin: 0 auto 22px; max-width: 560px; text-align: center; color: #5b6075; }
+
+.lp-services {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.lp-services li {
+  background: #fff; border-radius: 16px; padding: 18px 18px 20px;
+  box-shadow: 0 4px 14px rgba(28, 58, 107, .08);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.lp-services .icon {
+  width: 42px; height: 42px; border-radius: 12px; background: #e8edf6;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 4px;
+}
+.lp-services .icon svg { width: 22px; height: 22px; }
+.lp-services h3 { margin: 0; font-size: 1.12rem; color: #1C3A6B; }
+.lp-services p { margin: 0; color: #5b6075; font-size: .97rem; }
+
+.lp-podcasts .shows { margin-top: 0; padding: 0 0 8px; }
+
+.lp-footer { text-align: center; color: #5b6075; padding: 40px 20px 48px; font-size: .92rem; }
+.lp-footer p { margin: 4px 0; }
