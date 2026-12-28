@@ -498,6 +498,9 @@
       });
     });
     $('bgnone').addEventListener('change', function () { $('bg').disabled = this.checked; });
+    // Maximum correction makes a denser code: suggest 2048 px unless a bigger size is already chosen.
+    function maxEccSize() { if ($('ecc').value === 'H' && parseInt($('size').value, 10) < 2048) $('size').value = '2048'; }
+    $('ecc').addEventListener('change', maxEccSize);
 
     function useLogo(dataURL, aspectHint, name) {
       var img = new Image();
@@ -508,7 +511,7 @@
         document.querySelectorAll('[data-ring="logo"] .dot, [data-deco="logo"] .dot').forEach(function (sw) { sw.style.background = state.logoColour || $('fg').value; });
         $('logoname').textContent = name;
         $('logoopts').hidden = false; $('logoremove').hidden = false;
-        if ($('ecc').value !== 'H') { $('ecc').value = 'H'; $('logonote').textContent = TEXT.logoEcc; }
+        if ($('ecc').value !== 'H') { $('ecc').value = 'H'; $('logonote').textContent = TEXT.logoEcc; maxEccSize(); }
         update();
       };
       img.onerror = function () { status('bad', TEXT.logoBad); };
