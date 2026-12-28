@@ -125,3 +125,4 @@ legend, .field { font-weight: 600; font-size: .95rem; margin-bottom: 8px; displa
 #logonote { color: var(--egeo-deep); font-weight: 600; }
 .beta { font-style: normal; font-size: .7rem; font-weight: 700; color: var(--egeo-deep); background: var(--gold);
         padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+.ringcheck { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: .9rem; color: var(--muted); }

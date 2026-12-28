@@ -166,10 +166,16 @@
   }
 
   // box (half-size, px) the logo is fitted into, inside the badge
-  function logoBox(b) {
-    if (b.shape === 'circle') return b.r * 0.7;
-    if (b.shape === 'diamond') return (b.hw * b.hh / (b.hw + b.hh)) * 0.92;
-    return b.hw * 0.8;
+  function logoBox(b, ring) {
+    if (b.shape === 'circle') return b.r * (ring ? 0.62 : 0.7);
+    if (b.shape === 'diamond') return (b.hw * b.hh / (b.hw + b.hh)) * (ring ? 0.84 : 0.92);
+    return b.hw * (ring ? 0.76 : 0.8);
+  }
+
+  // thin ring just inside the badge edge, in the code colour
+  function ringOf(L, b) {
+    var lw = 0.3 * L.m, k = (b.hw - 0.35 * L.m - lw / 2) / b.hw;
+    return { shape: b.shape, hw: b.hw * k, hh: b.hh * k, r: (b.r || 0) * k, lw: lw };
   }
 
   function fitLogo(aspect, half) {
@@ -215,7 +221,12 @@
     if (badge) {
       ctx.fillStyle = o.colors.plate;
       badgePath(ctx, L, badge); ctx.fill();
-      var sz = fitLogo(o.logo.aspect, logoBox(badge));
+      if (o.logo.ring) {
+        var rg = ringOf(L, badge);
+        ctx.strokeStyle = o.colors.fg; ctx.lineWidth = rg.lw; ctx.lineJoin = 'round';
+        badgePath(ctx, L, rg); ctx.stroke();
+      }
+      var sz = fitLogo(o.logo.aspect, logoBox(badge, o.logo.ring));
       ctx.drawImage(o.logo.img, L.cx - sz.w / 2, L.cy - sz.h / 2, sz.w, sz.h);
     }
 
@@ -250,7 +261,13 @@
       if (badge.shape === 'circle') s += '<circle cx="' + f(L.cx) + '" cy="' + f(L.cy) + '" r="' + f(badge.r) + '" fill="' + o.colors.plate + '"/>';
       else if (badge.shape === 'diamond') s += '<polygon points="' + [L.cx, L.cy - badge.hh, L.cx + badge.hw, L.cy, L.cx, L.cy + badge.hh, L.cx - badge.hw, L.cy].map(f).join(' ') + '" fill="' + o.colors.plate + '"/>';
       else s += '<rect x="' + f(L.cx - badge.hw) + '" y="' + f(L.cy - badge.hh) + '" width="' + f(2 * badge.hw) + '" height="' + f(2 * badge.hh) + '" rx="' + f(badge.r) + '" fill="' + o.colors.plate + '"/>';
-      var sz = fitLogo(o.logo.aspect, logoBox(badge));
+      if (o.logo.ring) {
+        var rg = ringOf(L, badge), st = ' fill="none" stroke="' + o.colors.fg + '" stroke-width="' + f(rg.lw) + '" stroke-linejoin="round"/>';
+        if (rg.shape === 'circle') s += '<circle cx="' + f(L.cx) + '" cy="' + f(L.cy) + '" r="' + f(rg.r) + '"' + st;
+        else if (rg.shape === 'diamond') s += '<polygon points="' + [L.cx, L.cy - rg.hh, L.cx + rg.hw, L.cy, L.cx, L.cy + rg.hh, L.cx - rg.hw, L.cy].map(f).join(' ') + '"' + st;
+        else s += '<rect x="' + f(L.cx - rg.hw) + '" y="' + f(L.cy - rg.hh) + '" width="' + f(2 * rg.hw) + '" height="' + f(2 * rg.hh) + '" rx="' + f(rg.r) + '"' + st;
+      }
+      var sz = fitLogo(o.logo.aspect, logoBox(badge, o.logo.ring));
       s += '<image href="' + o.logo.dataURL + '" x="' + f(L.cx - sz.w / 2) + '" y="' + f(L.cy - sz.h / 2) + '" width="' + f(sz.w) + '" height="' + f(sz.h) + '" preserveAspectRatio="xMidYMid meet"/>';
     }
     d.lines.forEach(function (ln) {
@@ -307,7 +324,7 @@
       ecc: $('ecc').value,
       border: $('border').value,
       logo: state.logo ? { img: state.logo.img, dataURL: state.logo.dataURL, aspect: state.logo.aspect,
-                           shape: state.logoShape, size: Math.min(24, Math.max(14, parseInt($('logosize').value, 10) || 20)) / 100 } : null,
+                           shape: state.logoShape, ring: $('logoring').checked, size: Math.min(24, Math.max(14, parseInt($('logosize').value, 10) || 20)) / 100 } : null,
       colors: {
         fg: $('fg').value, plate: $('plate').value, border: $('bordercolor').value,
         bg: $('bgnone').checked ? 'transparent' : $('bg').value
@@ -432,6 +449,7 @@
         reader.readAsDataURL(file);
       }
     });
+    $('logoring').addEventListener('change', function () { if (state.logo) update(); });
     $('logoremove').addEventListener('click', function () {
       state.logo = null; $('logoname').textContent = ''; $('logonote').textContent = '';
       $('logoopts').hidden = true; this.hidden = true; update();
