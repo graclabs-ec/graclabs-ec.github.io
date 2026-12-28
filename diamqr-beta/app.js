@@ -187,6 +187,28 @@
     return { shape: b.shape, hw: b.hw, hh: b.hh, r: b.r || 0, lw: 0.34 * L.m };
   }
 
+  // With the ring on, the logo is fitted to the shape itself: as large as it can be while
+  // keeping a small, even margin inside the ring (about half the earlier gap). Never cropped.
+  function logoSize(b, aspect, L, ring) {
+    if (!ring) return fitLogo(aspect, logoBox(b, false));
+    var lw = 0.34 * L.m, margin = Math.max(0.3 * lw, 0.12 * b.hw - lw / 4), inset = lw / 2 + margin, hw, hh;
+    if (b.shape === 'circle') {
+      var R = b.r - inset; hh = R / Math.sqrt(aspect * aspect + 1); hw = aspect * hh;
+    } else if (b.shape === 'diamond') {
+      var h0 = b.hw * b.hh / Math.hypot(b.hw, b.hh), k = (h0 - inset) / h0, A = b.hw * k, B = b.hh * k;
+      hh = 1 / (aspect / A + 1 / B); hw = aspect * hh;
+    } else {
+      var H = b.hw - inset;
+      if (aspect >= 1) { hw = H; hh = H / aspect; } else { hh = H; hw = H * aspect; }
+      if (b.shape === 'rsquare') {            // keep the corners clear of the rounded ring
+        var kk = b.hw - b.r, rr = b.r - inset, s = 1;
+        while (s > 0.6 && hw * s > kk && hh * s > kk && Math.hypot(hw * s - kk, hh * s - kk) > rr) s -= 0.01;
+        hw *= s; hh *= s;
+      }
+    }
+    return { w: 2 * hw, h: 2 * hh };
+  }
+
   function fitLogo(aspect, half) {
     var w = 2 * half, h = 2 * half;
     if (aspect >= 1) h = w / aspect; else w = h * aspect;
@@ -235,7 +257,7 @@
         ctx.strokeStyle = o.colors.fg; ctx.lineWidth = rg.lw; ctx.lineJoin = rg.shape === 'square' ? 'miter' : 'round';
         badgePath(ctx, L, rg); ctx.stroke();
       }
-      var sz = fitLogo(o.logo.aspect, logoBox(badge, o.logo.ring));
+      var sz = logoSize(badge, o.logo.aspect, L, o.logo.ring);
       ctx.drawImage(o.logo.img, L.cx - sz.w / 2, L.cy - sz.h / 2, sz.w, sz.h);
     }
 
@@ -276,7 +298,7 @@
         else if (rg.shape === 'diamond') s += '<polygon points="' + [L.cx, L.cy - rg.hh, L.cx + rg.hw, L.cy, L.cx, L.cy + rg.hh, L.cx - rg.hw, L.cy].map(f).join(' ') + '"' + st;
         else s += '<rect x="' + f(L.cx - rg.hw) + '" y="' + f(L.cy - rg.hh) + '" width="' + f(2 * rg.hw) + '" height="' + f(2 * rg.hh) + '" rx="' + f(rg.r) + '"' + st;
       }
-      var sz = fitLogo(o.logo.aspect, logoBox(badge, o.logo.ring));
+      var sz = logoSize(badge, o.logo.aspect, L, o.logo.ring);
       s += '<image href="' + o.logo.dataURL + '" x="' + f(L.cx - sz.w / 2) + '" y="' + f(L.cy - sz.h / 2) + '" width="' + f(sz.w) + '" height="' + f(sz.h) + '" preserveAspectRatio="xMidYMid meet"/>';
     }
     d.lines.forEach(function (ln) {
