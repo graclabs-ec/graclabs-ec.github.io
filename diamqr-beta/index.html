@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#1D4E89">
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20261228b">
+<link rel="stylesheet" href="style.css?v=20261228c">
 </head>
 <body>
 <header class="top">
@@ -101,6 +101,16 @@
             <span class="stepper"><button type="button" class="step" data-for="logosize" data-d="-1" aria-label="Logo más pequeño">−</button><input id="logosize" type="number" min="14" max="24" step="1" value="20"><button type="button" class="step" data-for="logosize" data-d="1" aria-label="Logo más grande">+</button></span>
           </label></div>
           <label class="check ringcheck"><input id="logoring" type="checkbox" checked> Borde fino alrededor del logo</label>
+          <div id="ringcolours" class="ringcolours">
+            <span class="ringlabel">Color del borde</span>
+            <div class="chips">
+              <button type="button" class="chip on" data-ring="code">Como el código</button>
+              <button type="button" class="chip" data-ring="logo"><span class="dot"></span>Del logo</button>
+              <button type="button" class="ringsw" data-ring="#1D4E89" aria-label="Egeo" title="Egeo"><span style="background:#1D4E89"></span></button><button type="button" class="ringsw" data-ring="#B3122E" aria-label="Rubí" title="Rubí"><span style="background:#B3122E"></span></button><button type="button" class="ringsw" data-ring="#111111" aria-label="Negro" title="Negro"><span style="background:#111111"></span></button><button type="button" class="ringsw" data-ring="#3E5A2B" aria-label="Olivo" title="Olivo"><span style="background:#3E5A2B"></span></button><button type="button" class="ringsw" data-ring="#8F3A1F" aria-label="Terracota" title="Terracota"><span style="background:#8F3A1F"></span></button><button type="button" class="ringsw" data-ring="#1C3A6B" aria-label="Marino" title="Marino"><span style="background:#1C3A6B"></span></button>
+              <label class="ringother">Otro <input id="ringcustom" type="color" value="#1D4E89"></label>
+            </div>
+            <p class="hint">Elige un color oscuro para que se vea. El borde no afecta la lectura del código.</p>
+          </div>
         </div>
         <p class="hint">PNG con fondo transparente o SVG, hasta 2 MB. Siempre queda derecho, aunque el código esté girado. <span id="logonote"></span></p>
       </fieldset>
@@ -142,6 +152,6 @@
 
 <script src="vendor/qrcode.js"></script>
 <script src="vendor/jsQR.js"></script>
-<script src="app.js?v=20261228b"></script>
+<script src="app.js?v=20261228c"></script>
 </body>
 </html>

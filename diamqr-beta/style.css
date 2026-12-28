@@ -126,3 +126,11 @@ legend, .field { font-weight: 600; font-size: .95rem; margin-bottom: 8px; displa
 .beta { font-style: normal; font-size: .7rem; font-weight: 700; color: var(--egeo-deep); background: var(--gold);
         padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
 .ringcheck { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: .9rem; color: var(--muted); }
+.ringcolours { margin-top: 12px; }
+.ringlabel { display: block; font-size: .9rem; color: var(--muted); margin-bottom: 6px; }
+.ringsw { width: 34px; height: 34px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.ringsw span, .chip .dot { display: inline-block; width: 14px; height: 14px; border-radius: 3px; transform: rotate(45deg); }
+.chip .dot { margin-right: 8px; vertical-align: -1px; background: var(--muted); }
+.ringsw.on { border-color: var(--egeo); box-shadow: 0 0 0 2px #eaf1fa; }
+.ringother { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; color: var(--muted); }
+.ringother input { width: 36px; height: 30px; border: 1.5px solid var(--line); border-radius: 8px; padding: 2px; background: #fff; }

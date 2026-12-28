@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="x-default" href="https://graclabs-ec.github.io/diamqr/">
 <meta name="theme-color" content="#1D4E89">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=20261228c">
 </head>
 <body>
 <header class="top">
@@ -82,6 +82,38 @@
         </div>
       </fieldset>
 
+      <fieldset>
+        <legend>Logo (optional)</legend>
+        <div class="logo-pick">
+          <label class="btn ghost upload">Upload logo<input id="logofile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" hidden></label>
+          <span id="logoname" class="logoname"></span>
+          <button id="logoremove" type="button" class="linkbtn" hidden>Remove</button>
+        </div>
+        <div id="logoopts" hidden>
+          <div class="chips">
+            <button type="button" class="chip on" data-shape="square">Square</button>
+            <button type="button" class="chip" data-shape="rsquare">Rounded</button>
+            <button type="button" class="chip" data-shape="circle">Circle</button>
+            <button type="button" class="chip" data-shape="diamond">Diamond</button>
+          </div>
+          <div class="steppers"><label>Logo size (%)
+            <span class="stepper"><button type="button" class="step" data-for="logosize" data-d="-1" aria-label="Smaller logo">−</button><input id="logosize" type="number" min="14" max="24" step="1" value="20"><button type="button" class="step" data-for="logosize" data-d="1" aria-label="Bigger logo">+</button></span>
+          </label></div>
+          <label class="check ringcheck"><input id="logoring" type="checkbox" checked> Thin border around the logo</label>
+          <div id="ringcolours" class="ringcolours">
+            <span class="ringlabel">Border colour</span>
+            <div class="chips">
+              <button type="button" class="chip on" data-ring="code">Same as the code</button>
+              <button type="button" class="chip" data-ring="logo"><span class="dot"></span>From the logo</button>
+              <button type="button" class="ringsw" data-ring="#1D4E89" aria-label="Aegean" title="Aegean"><span style="background:#1D4E89"></span></button><button type="button" class="ringsw" data-ring="#B3122E" aria-label="Ruby" title="Ruby"><span style="background:#B3122E"></span></button><button type="button" class="ringsw" data-ring="#111111" aria-label="Black" title="Black"><span style="background:#111111"></span></button><button type="button" class="ringsw" data-ring="#3E5A2B" aria-label="Olive" title="Olive"><span style="background:#3E5A2B"></span></button><button type="button" class="ringsw" data-ring="#8F3A1F" aria-label="Terracotta" title="Terracotta"><span style="background:#8F3A1F"></span></button><button type="button" class="ringsw" data-ring="#1C3A6B" aria-label="Navy" title="Navy"><span style="background:#1C3A6B"></span></button>
+              <label class="ringother">Other <input id="ringcustom" type="color" value="#1D4E89"></label>
+            </div>
+            <p class="hint">Pick a dark colour so it shows. The border doesn't affect how the code scans.</p>
+          </div>
+        </div>
+        <p class="hint">PNG with a transparent background, or SVG, up to 2 MB. It always stays upright, even though the code is turned. <span id="logonote"></span></p>
+      </fieldset>
+
       <div class="row">
         <label class="field" for="border">Border
           <select id="border">
@@ -119,6 +151,6 @@
 
 <script src="../vendor/qrcode.js"></script>
 <script src="../vendor/jsQR.js"></script>
-<script src="../app.js"></script>
+<script src="../app.js?v=20261228c"></script>
 </body>
 </html>

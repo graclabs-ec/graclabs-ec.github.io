@@ -254,7 +254,7 @@
       badgePath(ctx, L, badge); ctx.fill();
       if (o.logo.ring) {
         var rg = ringOf(L, badge);
-        ctx.strokeStyle = o.colors.fg; ctx.lineWidth = rg.lw; ctx.lineJoin = rg.shape === 'square' ? 'miter' : 'round';
+        ctx.strokeStyle = o.logo.ringColor || o.colors.fg; ctx.lineWidth = rg.lw; ctx.lineJoin = rg.shape === 'square' ? 'miter' : 'round';
         badgePath(ctx, L, rg); ctx.stroke();
       }
       var sz = logoSize(badge, o.logo.aspect, L, o.logo.ring);
@@ -293,7 +293,7 @@
       else if (badge.shape === 'diamond') s += '<polygon points="' + [L.cx, L.cy - badge.hh, L.cx + badge.hw, L.cy, L.cx, L.cy + badge.hh, L.cx - badge.hw, L.cy].map(f).join(' ') + '" fill="' + o.colors.plate + '"/>';
       else s += '<rect x="' + f(L.cx - badge.hw) + '" y="' + f(L.cy - badge.hh) + '" width="' + f(2 * badge.hw) + '" height="' + f(2 * badge.hh) + '" rx="' + f(badge.r) + '" fill="' + o.colors.plate + '"/>';
       if (o.logo.ring) {
-        var rg = ringOf(L, badge), st = ' fill="none" stroke="' + o.colors.fg + '" stroke-width="' + f(rg.lw) + '" stroke-linejoin="' + (rg.shape === 'square' ? 'miter' : 'round') + '"/>';
+        var rg = ringOf(L, badge), st = ' fill="none" stroke="' + (o.logo.ringColor || o.colors.fg) + '" stroke-width="' + f(rg.lw) + '" stroke-linejoin="' + (rg.shape === 'square' ? 'miter' : 'round') + '"/>';
         if (rg.shape === 'circle') s += '<circle cx="' + f(L.cx) + '" cy="' + f(L.cy) + '" r="' + f(rg.r) + '"' + st;
         else if (rg.shape === 'diamond') s += '<polygon points="' + [L.cx, L.cy - rg.hh, L.cx + rg.hw, L.cy, L.cx, L.cy + rg.hh, L.cx - rg.hw, L.cy].map(f).join(' ') + '"' + st;
         else s += '<rect x="' + f(L.cx - rg.hw) + '" y="' + f(L.cy - rg.hh) + '" width="' + f(2 * rg.hw) + '" height="' + f(2 * rg.hh) + '" rx="' + f(rg.r) + '"' + st;
@@ -335,7 +335,7 @@
 
   // ------------------------------------------------------------------ page
   var $ = function (id) { return document.getElementById(id); };
-  var state = { matrix: null, opts: null, logo: null, logoShape: 'square' };
+  var state = { matrix: null, opts: null, logo: null, logoShape: 'square', ringMode: 'code', ringPick: '#1D4E89', logoColour: null };
 
   function clampStretch(v) {
     v = parseFloat(v);
@@ -355,12 +355,41 @@
       ecc: $('ecc').value,
       border: $('border').value,
       logo: state.logo ? { img: state.logo.img, dataURL: state.logo.dataURL, aspect: state.logo.aspect,
-                           shape: state.logoShape, ring: $('logoring').checked, size: Math.min(24, Math.max(14, parseInt($('logosize').value, 10) || 20)) / 100 } : null,
+                           shape: state.logoShape, ring: $('logoring').checked, ringColor: ringColour(), size: Math.min(24, Math.max(14, parseInt($('logosize').value, 10) || 20)) / 100 } : null,
       colors: {
         fg: $('fg').value, plate: $('plate').value, border: $('bordercolor').value,
         bg: $('bgnone').checked ? 'transparent' : $('bg').value
       }
     };
+  }
+
+  function ringColour() {
+    if (state.ringMode === 'logo') return state.logoColour || $('fg').value;
+    if (state.ringMode === 'pick') return state.ringPick;
+    return $('fg').value;
+  }
+
+  // The logo's most common colour that isn't near-white or see-through, darkened if it's light,
+  // so the ring always shows against the white badge.
+  function mainColour(img) {
+    try {
+      var c = document.createElement('canvas'); c.width = c.height = 64;
+      var x = c.getContext('2d'); x.drawImage(img, 0, 0, 64, 64);
+      var d = x.getImageData(0, 0, 64, 64).data, bins = {}, best = null;
+      for (var i = 0; i < d.length; i += 4) {
+        if (d[i + 3] < 200) continue;
+        if (d[i] > 225 && d[i + 1] > 225 && d[i + 2] > 225) continue;
+        var k = (d[i] >> 4) + ',' + (d[i + 1] >> 4) + ',' + (d[i + 2] >> 4);
+        var b = bins[k] || (bins[k] = { n: 0, r: 0, g: 0, b: 0 });
+        b.n++; b.r += d[i]; b.g += d[i + 1]; b.b += d[i + 2];
+        if (!best || b.n > best.n) best = b;
+      }
+      if (!best) return null;
+      var rgb = [best.r / best.n, best.g / best.n, best.b / best.n];
+      var hex = function (v) { return '#' + v.map(function (n) { return ('0' + Math.round(n).toString(16)).slice(-2); }).join(''); };
+      for (var t = 0; t < 12 && luminance(hex(rgb)) > 0.18; t++) rgb = rgb.map(function (n) { return n * 0.85; });
+      return hex(rgb);
+    } catch (e) { return null; }
   }
 
   function setScheme(key) {
@@ -446,6 +475,9 @@
       img.onload = function () {
         var aspect = aspectHint || (img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1);
         state.logo = { img: img, dataURL: dataURL, aspect: aspect };
+        state.logoColour = mainColour(img);
+        var sw = document.querySelector('[data-ring="logo"] span');
+        if (sw) sw.style.background = state.logoColour || $('fg').value;
         $('logoname').textContent = name;
         $('logoopts').hidden = false; $('logoremove').hidden = false;
         if ($('ecc').value !== 'H') { $('ecc').value = 'H'; $('logonote').textContent = TEXT.logoEcc; }
@@ -480,7 +512,20 @@
         reader.readAsDataURL(file);
       }
     });
-    $('logoring').addEventListener('change', function () { if (state.logo) update(); });
+    $('logoring').addEventListener('change', function () { $('ringcolours').hidden = !this.checked; if (state.logo) update(); });
+    document.querySelectorAll('[data-ring]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.ringMode = b.dataset.ring === 'code' || b.dataset.ring === 'logo' ? b.dataset.ring : 'pick';
+        if (state.ringMode === 'pick') { state.ringPick = b.dataset.ring; $('ringcustom').value = b.dataset.ring; }
+        document.querySelectorAll('[data-ring]').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on'); if (state.logo) update();
+      });
+    });
+    $('ringcustom').addEventListener('input', function () {
+      state.ringMode = 'pick'; state.ringPick = this.value;
+      document.querySelectorAll('[data-ring]').forEach(function (x) { x.classList.remove('on'); });
+      if (state.logo) update();
+    });
     $('logoremove').addEventListener('click', function () {
       state.logo = null; $('logoname').textContent = ''; $('logonote').textContent = '';
       $('logoopts').hidden = true; this.hidden = true; update();
