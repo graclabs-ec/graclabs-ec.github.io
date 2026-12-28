@@ -110,3 +110,18 @@ body.home { background: #f5f6fa; }
 }
 .lang-switch:hover { transform: translateY(-1px); }
 .lang-switch:focus-visible { outline: 3px solid #f0a530; outline-offset: 3px; }
+
+/* DiamQR section: description on the left, a ruby DiamQR on the right */
+.dq-grid {
+  display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center;
+  background: #fff; border-radius: 16px; padding: 22px 20px;
+  box-shadow: 0 1px 0 #e6e8f0, 0 8px 22px rgba(28, 58, 107, .06);
+}
+@media (min-width: 720px) { .dq-grid { grid-template-columns: 1.15fr 1fr; gap: 28px; padding: 28px 32px; } }
+.dq-text p { margin: 0 0 12px; color: #5b6075; font-size: 1.02rem; }
+.dq-url { margin-bottom: 0 !important; }
+.dq-url a { color: #B3122E; font-weight: 600; }
+.dq-url .nw { white-space: nowrap; }
+.dq-code { display: block; width: 100%; max-width: 300px; margin: 0 auto; border-radius: 12px; }
+.dq-code svg { display: block; width: 100%; height: auto; }
+.dq-code:focus-visible { outline: 3px solid #f0a530; outline-offset: 4px; }
