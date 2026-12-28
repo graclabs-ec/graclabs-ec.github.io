@@ -22,7 +22,7 @@
       logoBad: 'No pudimos abrir ese archivo de logo.',
       logoEcc: 'Con logo subimos la corrección de errores a Máxima, para que se siga leyendo.',
       noCheck: 'Tu navegador no nos deja probar este logo; escanéalo con tu celular antes de imprimir.',
-      schemes: { egeo: 'Egeo', rubi: 'Rubí', clasico: 'Clásico', oliva: 'Olivo', terracota: 'Terracota', noche: 'Noche' }
+      schemes: { clasico: 'Clásico', egeo: 'Egeo', rubi: 'Rubí', oliva: 'Olivo', terracota: 'Terracota', noche: 'Noche' }
     },
     en: {
       empty: 'Type or paste a link to create your code.',
@@ -36,14 +36,14 @@
       logoBad: 'We couldn\'t open that logo file.',
       logoEcc: 'With a logo we raise error correction to Maximum, so it still scans.',
       noCheck: 'Your browser won\'t let us test this logo; scan it with your phone before printing.',
-      schemes: { egeo: 'Aegean', rubi: 'Ruby', clasico: 'Classic', oliva: 'Olive', terracota: 'Terracotta', noche: 'Night' }
+      schemes: { clasico: 'Classic', egeo: 'Aegean', rubi: 'Ruby', oliva: 'Olive', terracota: 'Terracotta', noche: 'Night' }
     }
   }[LANG];
 
   var SCHEMES = {
+    clasico:   { label: 'Clásico',    fg: '#111111', plate: '#FFFFFF', border: '#111111', bg: 'transparent' },
     egeo:      { label: 'Egeo',       fg: '#1D4E89', plate: '#FFFFFF', border: '#1D4E89', bg: 'transparent' },
     rubi:      { label: 'Rubí',       fg: '#B3122E', plate: '#FFFFFF', border: '#B3122E', bg: 'transparent' },
-    clasico:   { label: 'Clásico',    fg: '#111111', plate: '#FFFFFF', border: '#111111', bg: 'transparent' },
     oliva:     { label: 'Olivo',      fg: '#3E5A2B', plate: '#FBF8EF', border: '#A8862F', bg: 'transparent' },
     terracota: { label: 'Terracota',  fg: '#8F3A1F', plate: '#FFF8F0', border: '#8F3A1F', bg: 'transparent' },
     noche:     { label: 'Noche',      fg: '#1C3A6B', plate: '#FFFFFF', border: '#C9D6EA', bg: '#1C3A6B' }
@@ -54,7 +54,8 @@
     ninguno:  { label: 'Sin borde' },
     linea:    { label: 'Línea y puntos', gap: 1.6, lw: 0.35, dot: 0.58, dotGap: 0.9 },
     doble:    { label: 'Doble línea', gap: 1.2, lw: 0.3, gap2: 2.3, dot: 0.5, dotGap: 0.8 },
-    perlas:   { label: 'Perlas', gap: 1.6, bead: 0.36, step: 2.2 }
+    perlas:   { label: 'Perlas', gap: 1.6, bead: 0.36, step: 2.2 },
+    chevrones: { label: 'Chevrones', gap: 1.1, gap2: 2.6, chevron: 0.3 }
   };
 
   // ------------------------------------------------------------------ geometry
@@ -93,8 +94,19 @@
   }
 
   function decoShapes(L) {
-    var b = L.b, out = { lines: [], dots: [] };
+    var b = L.b, out = { lines: [], dots: [], polys: [] };
     if (!b.gap) return out;
+    if (b.chevron) {
+      // a chevron on each tip: thick at the tip, both arms tapering to a point along the edges
+      var tips = function (r) { return [[L.cx, L.cy - r.b], [L.cx + r.a, L.cy], [L.cx, L.cy + r.b], [L.cx - r.a, L.cy]]; };
+      var I = tips(rhombus(L, b.gap)), O = tips(rhombus(L, b.gap2)), Mv = tips(rhombus(L, (b.gap + b.gap2) / 2));
+      for (var t = 0; t < 4; t++) {
+        var mv = Mv.at(t), nx = Mv.at((t + 1) % 4), pv = Mv.at((t + 3) % 4), fr = b.chevron;
+        out.polys.push([O.at(t), [mv[0] + (nx[0] - mv[0]) * fr, mv[1] + (nx[1] - mv[1]) * fr],
+                        I.at(t), [mv[0] + (pv[0] - mv[0]) * fr, mv[1] + (pv[1] - mv[1]) * fr]]);
+      }
+      return out;
+    }
     var r1 = rhombus(L, b.gap);
     if (b.lw) out.lines.push({ a: r1.a, b: r1.b, lw: b.lw * L.m });
     if (b.gap2) out.lines.push({ a: rhombus(L, b.gap2).a, b: rhombus(L, b.gap2).b, lw: b.lw * L.m });
@@ -271,6 +283,11 @@
       ctx.closePath(); ctx.stroke();
     });
     d.dots.forEach(function (p) { ctx.beginPath(); ctx.arc(p[0], p[1], p[2], 0, 2 * Math.PI); ctx.fill(); });
+    d.polys.forEach(function (pg) {
+      ctx.beginPath(); ctx.moveTo(pg[0][0], pg[0][1]);
+      for (var i = 1; i < pg.length; i++) ctx.lineTo(pg[i][0], pg[i][1]);
+      ctx.closePath(); ctx.fill();
+    });
     return L;
   }
 
@@ -305,6 +322,9 @@
       s += '<polygon points="' + [L.cx, L.cy - ln.b, L.cx + ln.a, L.cy, L.cx, L.cy + ln.b, L.cx - ln.a, L.cy].map(f).join(' ') +
            '" fill="none" stroke="' + o.colors.border + '" stroke-width="' + f(ln.lw) + '"/>';
     });
+    d.polys.forEach(function (pg) {
+      s += '<polygon points="' + pg.map(function (q) { return f(q[0]) + ' ' + f(q[1]); }).join(' ') + '" fill="' + o.colors.border + '"/>';
+    });
     d.dots.forEach(function (p) {
       s += '<circle cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="' + f(p[2]) + '" fill="' + o.colors.border + '"/>';
     });
@@ -335,7 +355,7 @@
 
   // ------------------------------------------------------------------ page
   var $ = function (id) { return document.getElementById(id); };
-  var state = { matrix: null, opts: null, logo: null, logoShape: 'square', ringMode: 'code', ringPick: '#1D4E89', logoColour: null };
+  var state = { matrix: null, opts: null, logo: null, logoShape: 'square', decoMode: 'pick', ringMode: 'code', ringPick: '#1D4E89', logoColour: null };
 
   function clampStretch(v) {
     v = parseFloat(v);
@@ -357,10 +377,16 @@
       logo: state.logo ? { img: state.logo.img, dataURL: state.logo.dataURL, aspect: state.logo.aspect,
                            shape: state.logoShape, ring: $('logoring').checked, ringColor: ringColour(), size: Math.min(24, Math.max(14, parseInt($('logosize').value, 10) || 20)) / 100 } : null,
       colors: {
-        fg: $('fg').value, plate: $('plate').value, border: $('bordercolor').value,
+        fg: $('fg').value, plate: $('plate').value, border: decoColour(),
         bg: $('bgnone').checked ? 'transparent' : $('bg').value
       }
     };
+  }
+
+  function decoColour() {
+    if (state.decoMode === 'code') return $('fg').value;
+    if (state.decoMode === 'logo') return state.logoColour || $('fg').value;
+    return $('bordercolor').value;
   }
 
   function ringColour() {
@@ -395,6 +421,9 @@
   function setScheme(key) {
     var s = SCHEMES[key];
     $('fg').value = s.fg; $('plate').value = s.plate; $('bordercolor').value = s.border;
+    state.decoMode = 'pick';
+    document.querySelectorAll('[data-deco]').forEach(function (x) { x.classList.toggle('on', x.dataset.deco === 'code' && s.border.toLowerCase() === s.fg.toLowerCase()); });
+    if (s.border.toLowerCase() === s.fg.toLowerCase()) state.decoMode = 'code';
     $('bgnone').checked = s.bg === 'transparent';
     if (s.bg !== 'transparent') $('bg').value = s.bg;
     $('bg').disabled = $('bgnone').checked;
@@ -476,8 +505,7 @@
         var aspect = aspectHint || (img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1);
         state.logo = { img: img, dataURL: dataURL, aspect: aspect };
         state.logoColour = mainColour(img);
-        var sw = document.querySelector('[data-ring="logo"] span');
-        if (sw) sw.style.background = state.logoColour || $('fg').value;
+        document.querySelectorAll('[data-ring="logo"] .dot, [data-deco="logo"] .dot').forEach(function (sw) { sw.style.background = state.logoColour || $('fg').value; });
         $('logoname').textContent = name;
         $('logoopts').hidden = false; $('logoremove').hidden = false;
         if ($('ecc').value !== 'H') { $('ecc').value = 'H'; $('logonote').textContent = TEXT.logoEcc; }
@@ -521,6 +549,19 @@
         b.classList.add('on'); if (state.logo) update();
       });
     });
+    document.querySelectorAll('[data-deco]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.decoMode = b.dataset.deco === 'code' || b.dataset.deco === 'logo' ? b.dataset.deco : 'pick';
+        if (state.decoMode === 'pick') $('bordercolor').value = b.dataset.deco;
+        document.querySelectorAll('[data-deco]').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on'); update();
+      });
+    });
+    $('bordercolor').addEventListener('input', function () {
+      state.decoMode = 'pick';
+      document.querySelectorAll('[data-deco]').forEach(function (x) { x.classList.remove('on'); });
+      update();
+    });
     $('ringcustom').addEventListener('input', function () {
       state.ringMode = 'pick'; state.ringPick = this.value;
       document.querySelectorAll('[data-ring]').forEach(function (x) { x.classList.remove('on'); });
@@ -551,7 +592,7 @@
       download(new Blob([svg], { type: 'image/svg+xml' }), 'diamqr.svg');
     });
     document.querySelector('.swatch').classList.add('on');
-    setScheme('egeo');
+    setScheme('clasico');
     update();
     window.addEventListener('resize', function () { if (state.matrix) update(); });
   }
@@ -559,7 +600,7 @@
   // for reuse (mockups, tests)
   window.DiamQR = {
     svg: function (text, o) {
-      o = Object.assign({ sx: 1, sy: 1.15, ecc: 'M', border: 'linea', colors: SCHEMES.egeo }, o || {});
+      o = Object.assign({ sx: 1, sy: 1.15, ecc: 'M', border: 'linea', colors: SCHEMES.clasico }, o || {});
       return buildSVG(makeMatrix(text, o.ecc), o, o.width || 1024);
     },
     schemes: SCHEMES,

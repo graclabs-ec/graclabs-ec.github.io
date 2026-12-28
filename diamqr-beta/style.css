@@ -1,5 +1,5 @@
 :root {
-  --egeo: #1D4E89; --egeo-deep: #133766; --sand: #F7F2E8; --ink: #1d2433;
+  --egeo: #B3122E; --egeo-deep: #7E0C20; --sand: #F7F2E8; --ink: #1d2433;
   --muted: #5d6577; --line: #e3dccd; --gold: #C9A227; --terra: #B5532F;
 }
 * { box-sizing: border-box; }
@@ -12,7 +12,7 @@ body {
 .brand { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
 .brand img { background: #fff; border-radius: 12px; padding: 3px; }
 .brand strong { display: block; font: 700 1.55rem/1.1 Georgia, "Times New Roman", serif; letter-spacing: .02em; }
-.brand small { display: block; font-size: .86rem; color: #d6e2f2; }
+.brand small { display: block; font-size: .86rem; color: #f8d7de; }
 /* Greek key strip under the header */
 .meander {
   height: 18px; background-color: var(--egeo);
@@ -59,7 +59,7 @@ legend, .field { font-weight: 600; font-size: .95rem; margin-bottom: 8px; displa
   font: inherit; font-size: .92rem; padding: 7px 13px; border-radius: 999px; cursor: pointer;
   border: 1.5px solid var(--line); background: #fff; color: var(--ink);
 }
-.chip.on, .swatch.on { border-color: var(--egeo); background: #eaf1fa; color: var(--egeo-deep); font-weight: 600; }
+.chip.on, .swatch.on { border-color: var(--egeo); background: #fbe9ec; color: var(--egeo-deep); font-weight: 600; }
 .swatch span { display: inline-block; width: 12px; height: 12px; border-radius: 3px; transform: rotate(45deg); margin-right: 8px; vertical-align: -1px; }
 .steppers { display: flex; flex-wrap: wrap; gap: 14px; }
 .steppers label { font-size: .9rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
@@ -131,6 +131,7 @@ legend, .field { font-weight: 600; font-size: .95rem; margin-bottom: 8px; displa
 .ringsw { width: 34px; height: 34px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
 .ringsw span, .chip .dot { display: inline-block; width: 14px; height: 14px; border-radius: 3px; transform: rotate(45deg); }
 .chip .dot { margin-right: 8px; vertical-align: -1px; background: var(--muted); }
-.ringsw.on { border-color: var(--egeo); box-shadow: 0 0 0 2px #eaf1fa; }
+.ringsw.on { border-color: var(--egeo); box-shadow: 0 0 0 2px #fbe9ec; }
 .ringother { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; color: var(--muted); }
 .ringother input { width: 36px; height: 30px; border: 1.5px solid var(--line); border-radius: 8px; padding: 2px; background: #fff; }
+.decocolours { margin: -4px 0 16px; }

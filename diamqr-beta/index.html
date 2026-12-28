@@ -12,10 +12,10 @@
 <link rel="alternate" hreflang="es" href="https://graclabs-ec.github.io/diamqr/">
 <link rel="alternate" hreflang="en" href="https://graclabs-ec.github.io/diamqr/en/">
 <link rel="alternate" hreflang="x-default" href="https://graclabs-ec.github.io/diamqr/">
-<meta name="theme-color" content="#1D4E89">
+<meta name="theme-color" content="#B3122E">
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20261228c">
+<link rel="stylesheet" href="style.css?v=20261228d">
 </head>
 <body>
 <header class="top">
@@ -77,7 +77,6 @@
         <div class="colors">
           <label>Código <input id="fg" type="color"></label>
           <label>Fondo del código <input id="plate" type="color"></label>
-          <label>Borde <input id="bordercolor" type="color"></label>
           <label>Fondo exterior <input id="bg" type="color" value="#1C3A6B"></label>
           <label class="check"><input id="bgnone" type="checkbox" checked> Transparente</label>
         </div>
@@ -106,8 +105,8 @@
             <div class="chips">
               <button type="button" class="chip on" data-ring="code">Como el código</button>
               <button type="button" class="chip" data-ring="logo"><span class="dot"></span>Del logo</button>
-              <button type="button" class="ringsw" data-ring="#1D4E89" aria-label="Egeo" title="Egeo"><span style="background:#1D4E89"></span></button><button type="button" class="ringsw" data-ring="#B3122E" aria-label="Rubí" title="Rubí"><span style="background:#B3122E"></span></button><button type="button" class="ringsw" data-ring="#111111" aria-label="Negro" title="Negro"><span style="background:#111111"></span></button><button type="button" class="ringsw" data-ring="#3E5A2B" aria-label="Olivo" title="Olivo"><span style="background:#3E5A2B"></span></button><button type="button" class="ringsw" data-ring="#8F3A1F" aria-label="Terracota" title="Terracota"><span style="background:#8F3A1F"></span></button><button type="button" class="ringsw" data-ring="#1C3A6B" aria-label="Marino" title="Marino"><span style="background:#1C3A6B"></span></button>
-              <label class="ringother">Otro <input id="ringcustom" type="color" value="#1D4E89"></label>
+              <button type="button" class="ringsw" data-ring="#111111" aria-label="Negro" title="Negro"><span style="background:#111111"></span></button><button type="button" class="ringsw" data-ring="#1D4E89" aria-label="Egeo" title="Egeo"><span style="background:#1D4E89"></span></button><button type="button" class="ringsw" data-ring="#B3122E" aria-label="Rubí" title="Rubí"><span style="background:#B3122E"></span></button><button type="button" class="ringsw" data-ring="#3E5A2B" aria-label="Olivo" title="Olivo"><span style="background:#3E5A2B"></span></button><button type="button" class="ringsw" data-ring="#8F3A1F" aria-label="Terracota" title="Terracota"><span style="background:#8F3A1F"></span></button><button type="button" class="ringsw" data-ring="#1C3A6B" aria-label="Marino" title="Marino"><span style="background:#1C3A6B"></span></button>
+              <label class="ringother">Otro <input id="ringcustom" type="color" value="#111111"></label>
             </div>
             <p class="hint">Elige un color oscuro para que se vea. El borde no afecta la lectura del código.</p>
           </div>
@@ -122,6 +121,7 @@
             <option value="linea" selected>Línea y puntos</option>
             <option value="doble">Doble línea</option>
             <option value="perlas">Perlas</option>
+            <option value="chevrones">Chevrones</option>
           </select>
         </label>
         <label class="field" for="ecc">Corrección de errores
@@ -132,6 +132,16 @@
             <option value="H">Máxima · 30 %</option>
           </select>
         </label>
+      </div>
+
+      <div class="decocolours">
+        <span class="ringlabel">Color de la decoración</span>
+        <div class="chips">
+          <button type="button" class="chip on" data-deco="code">Como el código</button>
+          <button type="button" class="chip" data-deco="logo"><span class="dot"></span>Del logo</button>
+          <button type="button" class="ringsw" data-deco="#111111" aria-label="Negro" title="Negro"><span style="background:#111111"></span></button><button type="button" class="ringsw" data-deco="#1D4E89" aria-label="Egeo" title="Egeo"><span style="background:#1D4E89"></span></button><button type="button" class="ringsw" data-deco="#B3122E" aria-label="Rubí" title="Rubí"><span style="background:#B3122E"></span></button><button type="button" class="ringsw" data-deco="#3E5A2B" aria-label="Olivo" title="Olivo"><span style="background:#3E5A2B"></span></button><button type="button" class="ringsw" data-deco="#8F3A1F" aria-label="Terracota" title="Terracota"><span style="background:#8F3A1F"></span></button><button type="button" class="ringsw" data-deco="#1C3A6B" aria-label="Marino" title="Marino"><span style="background:#1C3A6B"></span></button>
+          <label class="ringother">Otro <input id="bordercolor" type="color" value="#111111"></label>
+        </div>
       </div>
 
       <button id="update" class="btn big" type="button">Actualizar</button>
@@ -152,6 +162,6 @@
 
 <script src="vendor/qrcode.js"></script>
 <script src="vendor/jsQR.js"></script>
-<script src="app.js?v=20261228c"></script>
+<script src="app.js?v=20261228d"></script>
 </body>
 </html>
