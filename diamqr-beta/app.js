@@ -139,6 +139,7 @@
     var base = o.logo.size * L.A;                       // half-width, px
     if (o.logo.shape === 'circle') { var r = base * 1.12; return { shape: 'circle', hw: r, hh: r, r: r }; }
     if (o.logo.shape === 'diamond') { var a = base * 1.3; return { shape: 'diamond', hw: a, hh: a * o.sy / o.sx }; }
+    if (o.logo.shape === 'square') return { shape: 'square', hw: base, hh: base, r: 0 };
     return { shape: 'rsquare', hw: base, hh: base, r: base * 0.3 };
   }
 
@@ -231,7 +232,7 @@
       badgePath(ctx, L, badge); ctx.fill();
       if (o.logo.ring) {
         var rg = ringOf(L, badge);
-        ctx.strokeStyle = o.colors.fg; ctx.lineWidth = rg.lw; ctx.lineJoin = 'round';
+        ctx.strokeStyle = o.colors.fg; ctx.lineWidth = rg.lw; ctx.lineJoin = rg.shape === 'square' ? 'miter' : 'round';
         badgePath(ctx, L, rg); ctx.stroke();
       }
       var sz = fitLogo(o.logo.aspect, logoBox(badge, o.logo.ring));
@@ -270,7 +271,7 @@
       else if (badge.shape === 'diamond') s += '<polygon points="' + [L.cx, L.cy - badge.hh, L.cx + badge.hw, L.cy, L.cx, L.cy + badge.hh, L.cx - badge.hw, L.cy].map(f).join(' ') + '" fill="' + o.colors.plate + '"/>';
       else s += '<rect x="' + f(L.cx - badge.hw) + '" y="' + f(L.cy - badge.hh) + '" width="' + f(2 * badge.hw) + '" height="' + f(2 * badge.hh) + '" rx="' + f(badge.r) + '" fill="' + o.colors.plate + '"/>';
       if (o.logo.ring) {
-        var rg = ringOf(L, badge), st = ' fill="none" stroke="' + o.colors.fg + '" stroke-width="' + f(rg.lw) + '" stroke-linejoin="round"/>';
+        var rg = ringOf(L, badge), st = ' fill="none" stroke="' + o.colors.fg + '" stroke-width="' + f(rg.lw) + '" stroke-linejoin="' + (rg.shape === 'square' ? 'miter' : 'round') + '"/>';
         if (rg.shape === 'circle') s += '<circle cx="' + f(L.cx) + '" cy="' + f(L.cy) + '" r="' + f(rg.r) + '"' + st;
         else if (rg.shape === 'diamond') s += '<polygon points="' + [L.cx, L.cy - rg.hh, L.cx + rg.hw, L.cy, L.cx, L.cy + rg.hh, L.cx - rg.hw, L.cy].map(f).join(' ') + '"' + st;
         else s += '<rect x="' + f(L.cx - rg.hw) + '" y="' + f(L.cy - rg.hh) + '" width="' + f(2 * rg.hw) + '" height="' + f(2 * rg.hh) + '" rx="' + f(rg.r) + '"' + st;
@@ -312,7 +313,7 @@
 
   // ------------------------------------------------------------------ page
   var $ = function (id) { return document.getElementById(id); };
-  var state = { matrix: null, opts: null, logo: null, logoShape: 'rsquare' };
+  var state = { matrix: null, opts: null, logo: null, logoShape: 'square' };
 
   function clampStretch(v) {
     v = parseFloat(v);
