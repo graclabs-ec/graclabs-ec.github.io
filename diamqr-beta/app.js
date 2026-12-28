@@ -152,15 +152,23 @@
     return true;
   }
 
+  // With the ring on, a square is removed if any part of it would reach inside the ring,
+  // so the code squares stop flush against it. Without the ring, a small white margin is kept.
+  var PROBES = [[0, 0], [-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5], [0, -.5], [.5, 0], [0, .5], [-.5, 0]];
   function withoutLogoArea(matrix, L, o, badge) {
     if (!badge) return matrix;
-    var n = L.n, s = Math.SQRT1_2, pad = 0.55 * L.m * Math.min(o.sx, o.sy);
+    var n = L.n, s = Math.SQRT1_2, ring = o.logo.ring, pad = ring ? 0 : 0.55 * L.m * Math.min(o.sx, o.sy);
+    function px(u, v) { return [(u * s - v * s) * o.sx * L.m, (u * s + v * s) * o.sy * L.m]; }
     return matrix.map(function (row, r) {
       return row.map(function (on, c) {
         if (!on) return false;
         var u = c - n / 2 + 0.5, v = r - n / 2 + 0.5;
-        var x = (u * s - v * s) * o.sx * L.m, y = (u * s + v * s) * o.sy * L.m;
-        return !insideBadge(x, y, badge, pad);
+        if (!ring) { var p = px(u, v); return !insideBadge(p[0], p[1], badge, pad); }
+        for (var i = 0; i < PROBES.length; i++) {
+          var q = px(u + PROBES[i][0] * 0.98, v + PROBES[i][1] * 0.98);
+          if (insideBadge(q[0], q[1], badge, -0.02 * L.m)) return false;
+        }
+        return true;
       });
     });
   }
@@ -174,8 +182,8 @@
 
   // thin ring just inside the badge edge, in the code colour
   function ringOf(L, b) {
-    var lw = 0.3 * L.m, k = (b.hw - 0.35 * L.m - lw / 2) / b.hw;
-    return { shape: b.shape, hw: b.hw * k, hh: b.hh * k, r: (b.r || 0) * k, lw: lw };
+    // the ring sits on the badge edge, where the code squares stop
+    return { shape: b.shape, hw: b.hw, hh: b.hh, r: b.r || 0, lw: 0.34 * L.m };
   }
 
   function fitLogo(aspect, half) {
