@@ -1,4 +1,4 @@
-/* Diam-QR generator: a QR code turned into a diamond, drawn on a canvas and as SVG.
+/* DiamQR generator: a QR code turned into a diamond, drawn on a canvas and as SVG.
    Everything runs in the visitor's browser; nothing is uploaded. */
 (function () {
   'use strict';
@@ -7,6 +7,28 @@
 
   var QUIET = 2;            // white margin around the code, in modules
   var MAX_STRETCH = 1.6;    // beyond this some phone readers start to fail
+
+  var LANG = (document.documentElement.lang || 'es').slice(0, 2) === 'en' ? 'en' : 'es';
+  var TEXT = {
+    es: {
+      empty: 'Escribe o pega un enlace para crear tu código.',
+      tooLong: 'El texto es demasiado largo para un código QR. Acórtalo o usa una corrección más baja.',
+      inverted: 'El código debe ser más oscuro que su fondo; muchos celulares no leen códigos invertidos.',
+      lowContrast: function (r) { return 'Poco contraste entre el código y su fondo (' + r + ':1). Usa colores más distintos.'; },
+      ok: function (n) { return '✓ Se lee correctamente · ' + n + ' × ' + n + ' módulos'; },
+      failed: 'No pudimos leerlo en la prueba. Baja el estiramiento o sube la corrección de errores.',
+      schemes: { egeo: 'Egeo', rubi: 'Rubí', clasico: 'Clásico', oliva: 'Olivo', terracota: 'Terracota', noche: 'Noche' }
+    },
+    en: {
+      empty: 'Type or paste a link to create your code.',
+      tooLong: 'That text is too long for a QR code. Shorten it or pick a lower error correction.',
+      inverted: 'The code must be darker than its background; many phones can\'t read inverted codes.',
+      lowContrast: function (r) { return 'Low contrast between the code and its background (' + r + ':1). Pick colours further apart.'; },
+      ok: function (n) { return '✓ Scans correctly · ' + n + ' × ' + n + ' modules'; },
+      failed: 'Our test couldn\'t read it. Lower the stretch or raise the error correction.',
+      schemes: { egeo: 'Aegean', rubi: 'Ruby', clasico: 'Classic', oliva: 'Olive', terracota: 'Terracotta', noche: 'Night' }
+    }
+  }[LANG];
 
   var SCHEMES = {
     egeo:      { label: 'Egeo',       fg: '#1D4E89', plate: '#FFFFFF', border: '#1D4E89', bg: 'transparent' },
@@ -221,10 +243,10 @@
 
   function update() {
     var o = readOptions();
-    if (!o.text) { status('bad', 'Escribe o pega un enlace para crear tu código.'); return; }
+    if (!o.text) { status('bad', TEXT.empty); return; }
     var matrix;
     try { matrix = makeMatrix(o.text, o.ecc); }
-    catch (e) { status('bad', 'El texto es demasiado largo para un código QR. Acórtalo o usa una corrección más baja.'); return; }
+    catch (e) { status('bad', TEXT.tooLong); return; }
     state.matrix = matrix; state.opts = o;
     var box = $('preview');
     var css = Math.min(box.clientWidth || 360, 460);
@@ -235,13 +257,13 @@
 
     var ratio = contrast(o.colors.fg, o.colors.plate);
     if (luminance(o.colors.fg) >= luminance(o.colors.plate)) {
-      status('bad', 'El código debe ser más oscuro que su fondo; muchos celulares no leen códigos invertidos.');
+      status('bad', TEXT.inverted);
     } else if (ratio < 4) {
-      status('warn', 'Poco contraste entre el código y su fondo (' + ratio.toFixed(1) + ':1). Usa colores más distintos.');
+      status('warn', TEXT.lowContrast(ratio.toFixed(1)));
     } else if (scanCheck(matrix, o)) {
-      status('ok', '✓ Se lee correctamente · ' + matrix.length + ' × ' + matrix.length + ' módulos');
+      status('ok', TEXT.ok(matrix.length));
     } else {
-      status('warn', 'No pudimos leerlo en la prueba. Baja el estiramiento o sube la corrección de errores.');
+      status('warn', TEXT.failed);
     }
     $('dlpng').disabled = $('dlsvg').disabled = false;
   }
@@ -258,7 +280,7 @@
     Object.keys(SCHEMES).forEach(function (k) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'swatch'; b.dataset.scheme = k;
-      b.innerHTML = '<span style="background:' + SCHEMES[k].fg + '"></span>' + SCHEMES[k].label;
+      b.innerHTML = '<span style="background:' + SCHEMES[k].fg + '"></span>' + TEXT.schemes[k];
       b.addEventListener('click', function () {
         document.querySelectorAll('.swatch').forEach(function (x) { x.classList.remove('on'); });
         b.classList.add('on'); setScheme(k); update();
@@ -285,12 +307,12 @@
       if (!state.matrix) return;
       var c = document.createElement('canvas');
       drawCanvas(c, state.matrix, state.opts, parseInt($('size').value, 10), false);
-      c.toBlob(function (blob) { download(blob, 'diam-qr.png'); }, 'image/png');
+      c.toBlob(function (blob) { download(blob, 'diamqr.png'); }, 'image/png');
     });
     $('dlsvg').addEventListener('click', function () {
       if (!state.matrix) return;
       var svg = buildSVG(state.matrix, state.opts, parseInt($('size').value, 10));
-      download(new Blob([svg], { type: 'image/svg+xml' }), 'diam-qr.svg');
+      download(new Blob([svg], { type: 'image/svg+xml' }), 'diamqr.svg');
     });
     document.querySelector('.swatch').classList.add('on');
     setScheme('egeo');

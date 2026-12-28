@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiamQR · Códigos QR en forma de diamante</title>
+<meta name="description" content="Crea un código QR en forma de diamante: pega tu enlace, elige el estiramiento, los colores y el borde, y descárgalo en PNG o SVG. Un proyecto de GRAC Labs, Cuenca.">
+<meta property="og:title" content="DiamQR · Códigos QR en forma de diamante">
+<meta property="og:description" content="Pega tu enlace, elige estiramiento y colores, y descarga tu código QR en forma de diamante.">
+<meta property="og:image" content="https://graclabs-ec.github.io/diamqr/og.png">
+<meta property="og:url" content="https://graclabs-ec.github.io/diamqr/">
+<link rel="alternate" hreflang="es" href="https://graclabs-ec.github.io/diamqr/">
+<link rel="alternate" hreflang="en" href="https://graclabs-ec.github.io/diamqr/en/">
+<link rel="alternate" hreflang="x-default" href="https://graclabs-ec.github.io/diamqr/">
+<meta name="theme-color" content="#1D4E89">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="lang-switch" href="en/" hreflang="en" lang="en" aria-label="Use this page in English"><svg viewBox="0 0 247 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="247" height="130" fill="#B22234"/><path d="M0 15h247M0 35h247M0 55h247M0 75h247M0 95h247M0 115h247" stroke="#fff" stroke-width="10"/><rect width="98.8" height="70" fill="#3C3B6E"/><g fill="#fff"><circle cx="8.2" cy="7" r="2.3"/><circle cx="24.7" cy="7" r="2.3"/><circle cx="41.2" cy="7" r="2.3"/><circle cx="57.6" cy="7" r="2.3"/><circle cx="74.1" cy="7" r="2.3"/><circle cx="90.6" cy="7" r="2.3"/><circle cx="16.5" cy="14" r="2.3"/><circle cx="32.9" cy="14" r="2.3"/><circle cx="49.4" cy="14" r="2.3"/><circle cx="65.9" cy="14" r="2.3"/><circle cx="82.3" cy="14" r="2.3"/><circle cx="8.2" cy="21" r="2.3"/><circle cx="24.7" cy="21" r="2.3"/><circle cx="41.2" cy="21" r="2.3"/><circle cx="57.6" cy="21" r="2.3"/><circle cx="74.1" cy="21" r="2.3"/><circle cx="90.6" cy="21" r="2.3"/><circle cx="16.5" cy="28" r="2.3"/><circle cx="32.9" cy="28" r="2.3"/><circle cx="49.4" cy="28" r="2.3"/><circle cx="65.9" cy="28" r="2.3"/><circle cx="82.3" cy="28" r="2.3"/><circle cx="8.2" cy="35" r="2.3"/><circle cx="24.7" cy="35" r="2.3"/><circle cx="41.2" cy="35" r="2.3"/><circle cx="57.6" cy="35" r="2.3"/><circle cx="74.1" cy="35" r="2.3"/><circle cx="90.6" cy="35" r="2.3"/><circle cx="16.5" cy="42" r="2.3"/><circle cx="32.9" cy="42" r="2.3"/><circle cx="49.4" cy="42" r="2.3"/><circle cx="65.9" cy="42" r="2.3"/><circle cx="82.3" cy="42" r="2.3"/><circle cx="8.2" cy="49" r="2.3"/><circle cx="24.7" cy="49" r="2.3"/><circle cx="41.2" cy="49" r="2.3"/><circle cx="57.6" cy="49" r="2.3"/><circle cx="74.1" cy="49" r="2.3"/><circle cx="90.6" cy="49" r="2.3"/><circle cx="16.5" cy="56" r="2.3"/><circle cx="32.9" cy="56" r="2.3"/><circle cx="49.4" cy="56" r="2.3"/><circle cx="65.9" cy="56" r="2.3"/><circle cx="82.3" cy="56" r="2.3"/><circle cx="8.2" cy="63" r="2.3"/><circle cx="24.7" cy="63" r="2.3"/><circle cx="41.2" cy="63" r="2.3"/><circle cx="57.6" cy="63" r="2.3"/><circle cx="74.1" cy="63" r="2.3"/><circle cx="90.6" cy="63" r="2.3"/></g></svg><span>Eng</span></a>
+  <a class="brand" href="./">
+    <img src="logo.svg" alt="" width="44" height="44">
+    <span><strong>DiamQR</strong><small>Códigos QR en forma de diamante</small></span>
+  </a>
+</header>
+<div class="meander" aria-hidden="true"></div>
+
+<main class="wrap">
+  <p class="intro">Pega tu enlace, elige el estiramiento y los colores, y descarga tu código. Se lee con la cámara de cualquier celular.</p>
+
+  <div class="grid">
+    <section class="preview-card" aria-label="Vista previa">
+      <div id="preview" class="preview"><canvas id="canvas" role="img" aria-label="Vista previa del código"></canvas></div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div class="download">
+        <label for="size">Tamaño</label>
+        <select id="size">
+          <option value="512">512 px · web</option>
+          <option value="1024" selected>1024 px · redes</option>
+          <option value="2048">2048 px · impresión pequeña</option>
+          <option value="4096">4096 px · impresión grande</option>
+        </select>
+        <button id="dlpng" class="btn" type="button" disabled>Descargar PNG</button>
+        <button id="dlsvg" class="btn ghost" type="button" disabled>Descargar SVG</button>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Opciones">
+      <label class="field" for="text">Tu enlace o texto
+        <input id="text" type="text" inputmode="url" autocomplete="off" value="https://graclabs-ec.github.io/">
+      </label>
+
+      <fieldset>
+        <legend>Estiramiento</legend>
+        <div class="chips">
+          <button type="button" class="chip" data-sy="1.00">Rombo</button>
+          <button type="button" class="chip on" data-sy="1.15">Sutil</button>
+          <button type="button" class="chip" data-sy="1.30">Elegante</button>
+          <button type="button" class="chip" data-sy="1.00" data-sx="1.30">Ancho</button>
+        </div>
+        <div class="steppers">
+          <label>Vertical
+            <span class="stepper"><button type="button" class="step" data-for="sy" data-d="-0.01" aria-label="Menos vertical">−</button><input id="sy" type="number" min="1" max="1.6" step="0.01" value="1.15"><button type="button" class="step" data-for="sy" data-d="0.01" aria-label="Más vertical">+</button></span>
+          </label>
+          <label>Horizontal
+            <span class="stepper"><button type="button" class="step" data-for="sx" data-d="-0.01" aria-label="Menos horizontal">−</button><input id="sx" type="number" min="1" max="1.6" step="0.01" value="1.00"><button type="button" class="step" data-for="sx" data-d="0.01" aria-label="Más horizontal">+</button></span>
+          </label>
+        </div>
+        <p class="hint">Hasta 1.6 veces; más allá algunos celulares ya no lo leen.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Colores</legend>
+        <div id="schemes" class="chips"></div>
+        <div class="colors">
+          <label>Código <input id="fg" type="color"></label>
+          <label>Fondo del código <input id="plate" type="color"></label>
+          <label>Borde <input id="bordercolor" type="color"></label>
+          <label>Fondo exterior <input id="bg" type="color" value="#1C3A6B"></label>
+          <label class="check"><input id="bgnone" type="checkbox" checked> Transparente</label>
+        </div>
+      </fieldset>
+
+      <div class="row">
+        <label class="field" for="border">Borde
+          <select id="border">
+            <option value="ninguno">Sin borde</option>
+            <option value="linea" selected>Línea y puntos</option>
+            <option value="doble">Doble línea</option>
+            <option value="perlas">Perlas</option>
+          </select>
+        </label>
+        <label class="field" for="ecc">Corrección de errores
+          <select id="ecc">
+            <option value="L">Baja · 7 %</option>
+            <option value="M" selected>Media · 15 %</option>
+            <option value="Q">Alta · 25 %</option>
+            <option value="H">Máxima · 30 %</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="update" class="btn big" type="button">Actualizar</button>
+    </section>
+  </div>
+
+  <section class="cta">
+    <h2>¿Lo quieres impreso?</h2>
+    <p>Hacemos tarjetas, menús, etiquetas y letreros con tu DiamQR, listos para tu negocio.</p>
+    <a class="btn wa" href="https://wa.me/593995358888?text=Hola%20GRAC%20Labs%2C%20me%20interesa%20un%20DiamQR%20para%20mi%20negocio.">Escríbenos por WhatsApp</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>DiamQR · Un proyecto de <a href="../">GRAC Labs</a>, Cuenca, Ecuador</p>
+  <p class="small">Tu enlace no se envía a ningún servidor: el código se crea en tu navegador. QR Code es una marca registrada de DENSO WAVE.</p>
+</footer>
+
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
