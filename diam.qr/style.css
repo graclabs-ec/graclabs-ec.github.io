@@ -135,3 +135,12 @@ legend, .field { font-weight: 600; font-size: .95rem; margin-bottom: 8px; displa
 .ringother { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; color: var(--muted); }
 .ringother input { width: 36px; height: 30px; border: 1.5px solid var(--line); border-radius: 8px; padding: 2px; background: #fff; }
 .decocolours { margin: -4px 0 16px; }
+
+/* follow buttons in the footer */
+.follow-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 0 0 14px; }
+.follow-row .flabel { color: var(--ink, #333); font-weight: 600; margin-right: 2px; }
+.sbtn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #fff;
+        color: var(--egeo-deep, #7E0C20) !important; text-decoration: none; font-weight: 600; box-shadow: inset 0 0 0 2px var(--egeo, #B3122E); }
+.sbtn svg { width: 20px; height: 20px; flex: none; }
+.sbtn:hover { background: #fbe9ec; }
+.sbtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
