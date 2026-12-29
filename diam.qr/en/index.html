@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diam.QR · Diamond-shaped QR codes</title>
+<meta name="description" content="Make a diamond-shaped QR code: paste your link, choose the stretch, colours and border, and download it as PNG or SVG. A GRAC Labs project from Cuenca, Ecuador.">
+<meta property="og:title" content="Diam.QR · Diamond-shaped QR codes">
+<meta property="og:description" content="Paste your link, choose the stretch and colours, and download your diamond-shaped QR code.">
+<meta property="og:image" content="https://graclabs-ec.github.io/diam.qr/og-en.png">
+<meta property="og:url" content="https://graclabs-ec.github.io/diam.qr/en/">
+<link rel="alternate" hreflang="es" href="https://graclabs-ec.github.io/diam.qr/">
+<link rel="alternate" hreflang="en" href="https://graclabs-ec.github.io/diam.qr/en/">
+<link rel="alternate" hreflang="x-default" href="https://graclabs-ec.github.io/diam.qr/">
+<meta name="theme-color" content="#B3122E">
+<link rel="icon" href="../logo.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="../style.css?v=20261228e">
+</head>
+<body>
+<header class="top">
+  <a class="lang-switch" href="../" hreflang="es" lang="es" aria-label="Usar esta página en español"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="100" fill="#FFD100"/><rect y="100" width="300" height="50" fill="#034EA2"/><rect y="150" width="300" height="50" fill="#ED1C24"/></svg><span>Esp</span></a>
+  <a class="brand" href="./">
+    <img src="../logo.svg?v=2" alt="" width="44" height="44">
+    <span><strong>Diam.QR</strong><small>Diamond-shaped QR codes</small></span>
+  </a>
+</header>
+<div class="meander" aria-hidden="true"></div>
+
+<main class="wrap">
+  <p class="intro">Paste your link, choose the stretch and colours, and download your code. Any phone camera can read it.</p>
+
+  <div class="grid">
+    <section class="preview-card" aria-label="Preview">
+      <div id="preview" class="preview"><canvas id="canvas" role="img" aria-label="Code preview"></canvas></div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div class="download">
+        <label for="size">Size</label>
+        <select id="size">
+          <option value="512">512 px · web</option>
+          <option value="1024" selected>1024 px · social media</option>
+          <option value="2048">2048 px · small print</option>
+          <option value="4096">4096 px · large print</option>
+        </select>
+        <button id="dlpng" class="btn" type="button" disabled>Download PNG</button>
+        <button id="dlsvg" class="btn ghost" type="button" disabled>Download SVG</button>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Options">
+      <label class="field" for="text">Your link or text
+        <input id="text" type="text" inputmode="url" autocomplete="off" value="https://graclabs-ec.github.io/">
+      </label>
+
+      <fieldset>
+        <legend>Stretch</legend>
+        <div class="chips">
+          <button type="button" class="chip" data-sy="1.00">Even</button>
+          <button type="button" class="chip on" data-sy="1.15">Subtle</button>
+          <button type="button" class="chip" data-sy="1.30">Elegant</button>
+          <button type="button" class="chip" data-sy="1.00" data-sx="1.30">Wide</button>
+        </div>
+        <div class="steppers">
+          <label>Vertical
+            <span class="stepper"><button type="button" class="step" data-for="sy" data-d="-0.01" aria-label="Less vertical">−</button><input id="sy" type="number" min="1" max="1.6" step="0.01" value="1.15"><button type="button" class="step" data-for="sy" data-d="0.01" aria-label="More vertical">+</button></span>
+          </label>
+          <label>Horizontal
+            <span class="stepper"><button type="button" class="step" data-for="sx" data-d="-0.01" aria-label="Less horizontal">−</button><input id="sx" type="number" min="1" max="1.6" step="0.01" value="1.00"><button type="button" class="step" data-for="sx" data-d="0.01" aria-label="More horizontal">+</button></span>
+          </label>
+        </div>
+        <p class="hint">Up to 1.6 times; beyond that some phones stop reading it.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Colours</legend>
+        <div id="schemes" class="chips"></div>
+        <div class="colors">
+          <label>Code <input id="fg" type="color"></label>
+          <label>Code background <input id="plate" type="color"></label>
+          <label>Outer background <input id="bg" type="color" value="#1C3A6B"></label>
+          <label class="check"><input id="bgnone" type="checkbox" checked> Transparent</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Logo (optional)</legend>
+        <div class="logo-pick">
+          <label class="btn ghost upload">Upload logo<input id="logofile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" hidden></label>
+          <span id="logoname" class="logoname"></span>
+          <button id="logoremove" type="button" class="linkbtn" hidden>Remove</button>
+        </div>
+        <div id="logoopts" hidden>
+          <div class="chips">
+            <button type="button" class="chip on" data-shape="square">Square</button>
+            <button type="button" class="chip" data-shape="rsquare">Rounded</button>
+            <button type="button" class="chip" data-shape="circle">Circle</button>
+            <button type="button" class="chip" data-shape="diamond">Diamond</button>
+          </div>
+          <div class="steppers"><label>Logo size (%)
+            <span class="stepper"><button type="button" class="step" data-for="logosize" data-d="-1" aria-label="Smaller logo">−</button><input id="logosize" type="number" min="14" max="24" step="1" value="20"><button type="button" class="step" data-for="logosize" data-d="1" aria-label="Bigger logo">+</button></span>
+          </label></div>
+          <label class="check ringcheck"><input id="logoring" type="checkbox" checked> Thin border around the logo</label>
+          <div id="ringcolours" class="ringcolours">
+            <span class="ringlabel">Border colour</span>
+            <div class="chips">
+              <button type="button" class="chip on" data-ring="code">Same as the code</button>
+              <button type="button" class="chip" data-ring="logo"><span class="dot"></span>From the logo</button>
+              <button type="button" class="ringsw" data-ring="#111111" aria-label="Black" title="Black"><span style="background:#111111"></span></button><button type="button" class="ringsw" data-ring="#1D4E89" aria-label="Aegean" title="Aegean"><span style="background:#1D4E89"></span></button><button type="button" class="ringsw" data-ring="#B3122E" aria-label="Ruby" title="Ruby"><span style="background:#B3122E"></span></button><button type="button" class="ringsw" data-ring="#3E5A2B" aria-label="Olive" title="Olive"><span style="background:#3E5A2B"></span></button><button type="button" class="ringsw" data-ring="#8F3A1F" aria-label="Terracotta" title="Terracotta"><span style="background:#8F3A1F"></span></button><button type="button" class="ringsw" data-ring="#1C3A6B" aria-label="Navy" title="Navy"><span style="background:#1C3A6B"></span></button>
+              <label class="ringother">Other <input id="ringcustom" type="color" value="#111111"></label>
+            </div>
+            <p class="hint">Pick a dark colour so it shows. The border doesn't affect how the code scans.</p>
+          </div>
+        </div>
+        <p class="hint">PNG with a transparent background, or SVG, up to 2 MB. It always stays upright, even though the code is turned. <span id="logonote"></span></p>
+      </fieldset>
+
+      <div class="row">
+        <label class="field" for="border">Border
+          <select id="border">
+            <option value="ninguno">No border</option>
+            <option value="linea" selected>Line and dots</option>
+            <option value="doble">Double line</option>
+            <option value="perlas">Beads</option>
+            <option value="chevrones">Chevrons</option>
+          </select>
+        </label>
+        <label class="field" for="ecc">Error correction
+          <select id="ecc">
+            <option value="L">Low · 7%</option>
+            <option value="M" selected>Medium · 15%</option>
+            <option value="Q">High · 25%</option>
+            <option value="H">Maximum · 30%</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="decocolours">
+        <span class="ringlabel">Decoration colour</span>
+        <div class="chips">
+          <button type="button" class="chip on" data-deco="code">Same as the code</button>
+          <button type="button" class="chip" data-deco="logo"><span class="dot"></span>From the logo</button>
+          <button type="button" class="ringsw" data-deco="#111111" aria-label="Black" title="Black"><span style="background:#111111"></span></button><button type="button" class="ringsw" data-deco="#1D4E89" aria-label="Aegean" title="Aegean"><span style="background:#1D4E89"></span></button><button type="button" class="ringsw" data-deco="#B3122E" aria-label="Ruby" title="Ruby"><span style="background:#B3122E"></span></button><button type="button" class="ringsw" data-deco="#3E5A2B" aria-label="Olive" title="Olive"><span style="background:#3E5A2B"></span></button><button type="button" class="ringsw" data-deco="#8F3A1F" aria-label="Terracotta" title="Terracotta"><span style="background:#8F3A1F"></span></button><button type="button" class="ringsw" data-deco="#1C3A6B" aria-label="Navy" title="Navy"><span style="background:#1C3A6B"></span></button>
+          <label class="ringother">Other <input id="bordercolor" type="color" value="#111111"></label>
+        </div>
+      </div>
+
+      <button id="update" class="btn big" type="button">Update</button>
+    </section>
+  </div>
+
+  <section class="cta">
+    <h2>Want it printed?</h2>
+    <p>We make business cards, menus, labels and signs with your Diam.QR, ready for your business.</p>
+    <a class="btn wa" href="https://wa.me/593995358888?text=Hi%20GRAC%20Labs%2C%20I%27m%20interested%20in%20a%20Diam.QR%20for%20my%20business.">Message us on WhatsApp</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Diam.QR · A <a href="../../en/">GRAC Labs</a> project from Cuenca, Ecuador</p>
+  <p class="small">Your link is never sent to a server: the code is made in your browser. QR Code is a registered trademark of DENSO WAVE.</p>
+</footer>
+
+<script src="../vendor/qrcode.js"></script>
+<script src="../vendor/jsQR.js"></script>
+<script src="../app.js?v=20261228e"></script>
+</body>
+</html>
